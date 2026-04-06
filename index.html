@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مؤسسة ومضة شباب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:Cairo;
+  margin:0;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#333;
+}
+
+/* الهيدر */
+.header{
+  text-align:center;
+  background:#fff;
+  padding:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  animation:fadeDown 0.8s ease;
+}
+
+.header img{
+  transition:0.3s;
+}
+.header img:hover{
+  transform:scale(1.1) rotate(5deg);
+}
+
+/* الكروت */
+.container{
+  max-width:1000px;
+  margin:25px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  animation:fadeUp 0.7s ease;
+}
+
+.center{text-align:center}
+
+/* الأزرار */
+button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:#fff;
+  width:100%;
+  margin-top:10px;
+  font-size:15px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  opacity:0.9;
+}
+
+.btn-main{background:linear-gradient(45deg,#ff6f00,#ff9100)}
+.btn-sec{background:linear-gradient(45deg,#00c853,#64dd17)}
+.back{background:linear-gradient(45deg,#2962ff,#448aff)}
+.add{background:linear-gradient(45deg,#ff3d00,#ff6e40)}
+.edit{background:linear-gradient(45deg,#00e676,#1de9b6)}
+
+/* الحقول */
+input{
+  padding:12px;
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  transition:0.3s;
+}
+
+input:focus{
+  border-color:#00c853;
+  box-shadow:0 0 8px rgba(0,200,83,0.3);
+  outline:none;
+}
+
+/* الجدول */
+table{
+  width:100%;
+  margin-top:15px;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+th{
+  background:#2c5364;
+  color:#fff;
+}
+
+th,td{
+  padding:10px;
+  border:1px solid #ddd;
+  text-align:center;
+}
+
+tr:hover{
+  background:#f5f5f5;
+}
+
+/* وصف */
+.desc{
+  line-height:1.9;
+  color:#555;
+}
+
+/* الفوتر */
+.footer{
+  text-align:center;
+  color:#fff;
+  padding:20px;
+  font-size:14px;
+}
+
+/* مخفي */
+.hidden{display:none}
+
+/* أنيميشن */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* موبايل */
+@media (max-width:768px){
+  .container{margin:10px;padding:15px}
+  h2,h3{font-size:18px}
+  button{font-size:14px}
+  table{font-size:12px}
+  img{width:50px}
+}
+
+/* لابتوب */
+@media (min-width:1200px){
+  .container{max-width:1100px}
+}
+
+/* سحب الجدول */
+.table-wrap{
+  overflow-x:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<img src="https://i.ibb.co/fGPhWG4c/logo.png" width="70">
+<h2>مؤسسة ومضة شباب</h2>
+</div>
+
+<div class="container center" id="home">
+<h2>مرحبًا بكم في مؤسسة ومضة شباب</h2>
+<p class="desc">
+مؤسسة ومضة شباب هي مبادرة تهدف إلى تمكين الشباب وتطوير مهاراتهم من خلال العمل التطوعي والمبادرات المجتمعية، ونسعى لبناء جيل واعٍ قادر على إحداث التغيير الإيجابي.
+</p>
+<button class="btn-main" onclick="show('general')">الهيئة العامة</button>
+<button class="btn-sec" onclick="adminLogin()">الهيئة الإدارية</button>
+</div>
+
+<div class="container hidden" id="general">
+<button class="back" onclick="home()">رجوع</button>
+<h3>إدخال بياناتك</h3>
+<input id="g_name" placeholder="الاسم الرباعي">
+<input id="g_nid" placeholder="الرقم الوطني">
+<input id="g_phone" placeholder="رقم الهاتف">
+<input id="g_birth" type="date">
+<input id="g_hours" placeholder="عدد ساعات التطوع">
+<button class="add" onclick="addGeneral()">إضافة</button>
+</div>
+
+<div class="container hidden" id="adminMenu">
+<button class="back" onclick="home()">رجوع</button>
+<h3>اختر القاعدة</h3>
+<button class="btn-main" onclick="showAdmin('generalAdmin')">بيانات الهيئة العامة</button>
+<button class="btn-sec" onclick="showAdmin('adminAdmin')">بيانات الهيئة الإدارية</button>
+</div>
+
+<div class="container hidden" id="generalAdmin">
+<button class="back" onclick="backMenu()">رجوع</button>
+<h3>بيانات الهيئة العامة</h3>
+<div class="table-wrap">
+<table id="generalTable">
+<tr><th>الاسم</th><th>الرقم الوطني</th><th>الهاتف</th><th>الميلاد</th><th>الساعات</th><th>إدارة</th></tr>
+</table>
+</div>
+</div>
+
+<div class="container hidden" id="adminAdmin">
+<button class="back" onclick="backMenu()">رجوع</button>
+<h3>بيانات الهيئة الإدارية</h3>
+<input id="a_name" placeholder="الاسم الرباعي">
+<input id="a_nid" placeholder="الرقم الوطني">
+<input id="a_phone" placeholder="رقم الهاتف">
+<input id="a_birth" type="date">
+<input id="a_hours" placeholder="عدد ساعات التطوع">
+<input id="a_role" placeholder="المنصب">
+<button class="add" onclick="addAdmin()">إضافة إداري</button>
+
+<div class="table-wrap">
+<table id="adminTable">
+<tr><th>الاسم</th><th>الرقم الوطني</th><th>الهاتف</th><th>الميلاد</th><th>الساعات</th><th>المنصب</th><th>إدارة</th></tr>
+</table>
+</div>
+</div>
+
+<div class="footer">
+📸 wamdayouthfoundation | 📘 مؤسسة ومضة شباب | ✉️ wamdayouthfoundation@gmail.com | 📞 +962 0776905818
+<p>تم التطوير بواسطة ريتال راضي النعيمات</p>
+</div>
+
+<script>
+function show(id){hideAll();document.getElementById(id).classList.remove('hidden')}
+function home(){hideAll();document.getElementById('home').classList.remove('hidden')}
+function hideAll(){document.querySelectorAll('.container').forEach(c=>c.classList.add('hidden'))}
+
+function adminLogin(){
+ let pass=prompt("ادخل كلمة المرور");
+ if(pass==="ومضة شباب 123456789"){
+ show('adminMenu'); load();
+ } else alert("كلمة المرور خاطئة");
+}
+
+function showAdmin(id){hideAll();document.getElementById(id).classList.remove('hidden')}
+function backMenu(){show('adminMenu')}
+
+function valid(name,nid,phone,birth,hours){
+ if(!name||!nid||!phone||!birth||!hours) return alert('الرجاء ملأ جميع الحقول');
+ if(name.split(' ').length<4) return alert('الاسم رباعي');
+ if(!/^\d{10}$/.test(nid)) return alert('الرقم الوطني 10 أرقام');
+ if(!/^\d{10}$/.test(phone)) return alert('رقم الهاتف 10 أرقام');
+ if(new Date(birth)>new Date('2015-01-01')) return alert('العمر أقل من 10 سنوات');
+ return true;
+}
+
+function addGeneral(){
+ let n=g_name.value,id=g_nid.value,p=g_phone.value,b=g_birth.value,h=g_hours.value;
+ if(!valid(n,id,p,b,h)) return;
+
+ for(let i=1;i<generalTable.rows.length;i++){
+  if(generalTable.rows[i].cells[0].innerText===n || generalTable.rows[i].cells[1].innerText===id)
+   return alert('لا يمكن التكرار');
+ }
+
+ let row=generalTable.insertRow();
+ row.innerHTML=createRow([n,id,p,b,h]);
+ save();
+ alert('تم اضافة بياناتك بنجاح');
+}
+
+function addAdmin(){
+ let n=a_name.value,id=a_nid.value,p=a_phone.value,b=a_birth.value,h=a_hours.value,r=a_role.value;
+ if(!valid(n,id,p,b,h) || !r) return alert('الرجاء ملأ جميع الحقول');
+ let row=adminTable.insertRow();
+ row.innerHTML=createRow([n,id,p,b,h,r]);
+ save();
+}
+
+function createRow(data){
+ let html=""; data.forEach(d=>html+=`<td>${d}</td>`);
+ html+=`<td>
+ <button class="edit" onclick="editRow(this)">تعديل</button>
+ <button style="background:#d32f2f;color:#fff" onclick="this.closest('tr').remove();save()">حذف</button>
+ </td>`;
+ return html;
+}
+
+function editRow(btn){
+ let nid=prompt("ادخل رقمك الوطني للتعديل");
+ let row=btn.closest('tr');
+ if(row.cells[1].innerText!==nid) return alert('غير مسموح التعديل');
+ let cells=row.querySelectorAll('td');
+ for(let i=0;i<cells.length-1;i++){
+ let val=prompt('تعديل:',cells[i].innerText);
+ if(val) cells[i].innerText=val;
+ }
+ save();
+}
+
+function save(){
+ localStorage.general=generalTable.innerHTML;
+ localStorage.admin=adminTable.innerHTML;
+}
+
+function load(){
+ if(localStorage.general) generalTable.innerHTML=localStorage.general;
+ if(localStorage.admin) adminTable.innerHTML=localStorage.admin;
+}
+</script>
+
+</body>
+</html>
